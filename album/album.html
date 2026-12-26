@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>JUN-YU & XIAO-YUN | Our Wedding Album</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💍</text></svg>">
+  <style>
+    :root {
+      --bg-color: #FDFBF7;
+      --text-color: #5C534E;
+      --accent-color: #C5A8A4;
+      --shadow-book: 0 18px 45px rgba(60, 48, 42, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: "Noto Serif TC", "Georgia", serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 16px;
+    }
+
+    /* 頂部標題列 */
+    header {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: #8A7E78;
+    }
+
+    header a {
+      text-decoration: none;
+      color: var(--text-color);
+      border: 1px solid #DFD6D0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      transition: all 0.2s ease;
+    }
+
+    header a:hover {
+      background-color: var(--accent-color);
+      border-color: var(--accent-color);
+      color: #fff;
+    }
+
+    /* 相本舞台 */
+    .stage {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      position: relative;
+      user-select: none;
+    }
+
+    .book-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .book-frame {
+      position: relative;
+      background: #fff;
+      box-shadow: var(--shadow-book);
+      border-radius: 4px;
+      overflow: hidden;
+      line-height: 0;
+      cursor: pointer;
+    }
+
+    /* 封面 & 封底（1:1 單頁比例） */
+    .book-frame.is-single {
+      width: min(86vw, 72vh, 520px);
+      aspect-ratio: 1 / 1;
+    }
+
+    /* 內頁跨頁（2:1 橫式比例） */
+    .book-frame.is-spread {
+      width: min(94vw, 136vh, 1040px);
+      aspect-ratio: 2 / 1;
+    }
+
+    /* 中間書脊折線陰影（僅跨頁顯示） */
+    .book-frame.is-spread::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 36px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 0.06) 44%,
+        rgba(0, 0, 0, 0.14) 50%,
+        rgba(0, 0, 0, 0.06) 56%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      pointer-events: none;
+    }
+
+    .book-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.25s ease;
+    }
+
+    /* 翻頁動畫效果 */
+    .flip-next {
+      animation: fadeSlideNext 0.38s ease;
+    }
+
+    .flip-prev {
+      animation: fadeSlidePrev 0.38s ease;
+    }
+
+    @keyframes fadeSlideNext {
+      0% { opacity: 0.35; transform: translateX(18px) scale(0.99); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    @keyframes fadeSlidePrev {
+      0% { opacity: 0.35; transform: translateX(-18px) scale(0.99); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    /* 底部控制列 */
+    .controls {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .btn-nav {
+      background: #fff;
+      border: 1px solid #DFD6D0;
+      color: var(--text-color);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      background: var(--accent-color);
+      border-color: var(--accent-color);
+      color: #fff;
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .page-indicator {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      min-width: 110px;
+      text-align: center;
+      color: #7D726C;
+    }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #A69B95;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    /* 手機直向提示 */
+    @media (max-width: 640px) {
+      header span {
+        font-size: 11px;
+      }
+      .book-frame.is-spread {
+        width: 96vw;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span>JUN-YU &amp; XIAO-YUN · 2027</span>
+    <!-- 若想連回電子喜帖，把 href 改成你的喜帖網址 -->
+    <a href="https://wedding-invite-dun-ten.vercel.app" target="_blank" rel="noopener">返回電子喜帖</a>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="book-wrapper">
+      <div class="book-frame is-single" id="bookFrame" title="點擊左側往回翻，點擊右側往下一頁">
+        <img id="pageImage" src="封面.jpg" alt="婚紗相本" draggable="false" />
+      </div>
+    </div>
+  </main>
+
+  <div class="controls">
+    <button class="btn-nav" id="prevBtn" aria-label="上一頁">←</button>
+    <div class="page-indicator" id="pageIndicator">COVER</div>
+    <button class="btn-nav" id="nextBtn" aria-label="下一頁">→</button>
+  </div>
+
+  <div class="hint" id="hintText">點擊圖片左右兩側、左右滑動，或使用鍵盤方向鍵翻閱（手機橫放看跨頁更清楚）</div>
+
+  <script>
+    const pages = [
+      { src: '封面.jpg', label: 'COVER', type: 'single' },
+      { src: '1.jpg', label: '01 / 10', type: 'spread' },
+      { src: '2_2.jpg', label: '02 / 10', type: 'spread' },
+      { src: '3.jpg', label: '03 / 10', type: 'spread' },
+      { src: '4.jpg', label: '04 / 10', type: 'spread' },
+      { src: '5.jpg', label: '05 / 10', type: 'spread' },
+      { src: '6.jpg', label: '06 / 10', type: 'spread' },
+      { src: '7.jpg', label: '07 / 10', type: 'spread' },
+      { src: '8.jpg', label: '08 / 10', type: 'spread' },
+      { src: '9.jpg', label: '09 / 10', type: 'spread' },
+      { src: '10.jpg', label: '10 / 10', type: 'spread' },
+      { src: '封底.jpg', label: 'BACK COVER', type: 'single' }
+    ];
+
+    let currentIndex = 0;
+    const bookFrame = document.getElementById('bookFrame');
+    const pageImage = document.getElementById('pageImage');
+    const pageIndicator = document.getElementById('pageIndicator');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    // 預載所有圖片，翻頁不會閃爍
+    pages.forEach(p => {
+      const img = new Image();
+      img.src = p.src;
+    });
+
+    function renderPage(direction = '') {
+      const page = pages[currentIndex];
+      bookFrame.classList.remove('is-single', 'is-spread', 'flip-next', 'flip-prev');
+      bookFrame.classList.add(page.type === 'single' ? 'is-single' : 'is-spread');
+
+      // 觸發動畫
+      void bookFrame.offsetWidth;
+      if (direction === 'next') bookFrame.classList.add('flip-next');
+      if (direction === 'prev') bookFrame.classList.add('flip-prev');
+
+      pageImage.src = page.src;
+      pageImage.alt = page.label;
+      pageIndicator.textContent = page.label;
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === pages.length - 1;
+    }
+
+    function goNext() {
+      if (currentIndex < pages.length - 1) {
+        currentIndex++;
+        renderPage('next');
+      }
+    }
+
+    function goPrev() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderPage('prev');
+      }
+    }
+
+    nextBtn.addEventListener('click', goNext);
+    prevBtn.addEventListener('click', goPrev);
+
+    // 點擊圖片左半邊上一頁、右半邊下一頁
+    bookFrame.addEventListener('click', (e) => {
+      const rect = bookFrame.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      if (clickX < rect.width / 2) {
+        goPrev();
+      } else {
+        goNext();
+      }
+    });
+
+    // 鍵盤左右鍵翻頁
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') goNext();
+      if (e.key === 'ArrowLeft') goPrev();
+    });
+
+    // 手機觸控滑動翻頁
+    let touchStartX = 0;
+    const stage = document.getElementById('stage');
+    stage.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    stage.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 45) {
+        if (diff > 0) goNext();
+        else goPrev();
+      }
+    }, { passive: true });
+
+    renderPage();
+  </script>
+</body>
+</html>
