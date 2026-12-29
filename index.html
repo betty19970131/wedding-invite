@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>吳俊宇 & 邱筱芸｜婚禮電子喜帖</title>
+  <!-- 分頁小圖示（Favicon） -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💖</text></svg>">
+  <!-- LINE / FB 分享預覽卡片設定（完整絕對網址） -->
+  <meta property="og:title" content="吳俊宇 & 邱筱芸｜婚禮電子喜帖">
+  <meta property="og:description" content="2027/06/19（六）芙莉嘉・新竹 1樓華爾廳｜誠摯邀請您來分享我們的喜悅，一起吃頓飯。">
+  <meta property="og:image" content="https://wedding-invite-dun-ten.vercel.app/hero.jpg">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FDFBF7;
+      --bg-card: #FFFFFF;
+      --accent-peach: #FFBE98;
+      --accent-rose: #C5A8A4;
+      --accent-rose-dark: #AE8E8A;
+      --text-main: #4A4441;
+      --text-muted: #827975;
+      --border-soft: #EDE6DF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #F4EFEA;
+      color: var(--text-main);
+      line-height: 1.7;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* 圖片平滑縮放與抗鋸齒設定 */
+    img {
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: auto;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg-cream);
+      min-height: 100vh;
+      box-shadow: 0 0 30px rgba(74, 68, 65, 0.08);
+      position: relative;
+      padding-bottom: 60px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(253, 251, 247, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 8px;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      font-weight: 400;
+      padding: 4px 8px;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--accent-rose-dark); }
+
+    .music-btn {
+      position: fixed;
+      top: 56px;
+      right: calc(50% - 224px);
+      z-index: 101;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--accent-rose);
+      color: var(--accent-rose-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      font-size: 16px;
+    }
+    @media (max-width: 480px) {
+      .music-btn { right: 16px; }
+    }
+    .music-btn.playing {
+      animation: spin 6s linear infinite;
+      background: var(--accent-peach);
+      border-color: var(--accent-peach);
+      color: #fff;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    section { padding: 48px 24px; }
+    .en-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      letter-spacing: 0.2em;
+      color: var(--accent-rose-dark);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 20px;
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: 0.12em;
+      margin-bottom: 24px;
+      color: var(--text-main);
+    }
+
+    .hero { padding: 24px 20px 40px; text-align: center; }
+    .hero-photo-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 24px rgba(197, 168, 164, 0.18);
+      aspect-ratio: 4 / 3;
+      background: #EDE6DF;
+    }
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .hero-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-style: italic;
+      color: var(--accent-rose-dark);
+      margin-bottom: 16px;
+    }
+    .hero-quote {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 15px;
+      line-height: 2;
+      color: var(--text-main);
+      margin-bottom: 32px;
+    }
+    .couple-names {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 20px 16px;
+      font-size: 14px;
+      line-height: 2;
+    }
+    .couple-names strong {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 17px;
+      letter-spacing: 0.1em;
+      margin: 0 4px;
+    }
+    .parents { color: var(--text-muted); font-size: 12px; display: block; margin-top: -4px; }
+
+    .countdown-box {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 0 0 28px;
+    }
+    .cd-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      width: 68px;
+      padding: 12px 0;
+      text-align: center;
+    }
+    .cd-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--accent-rose-dark);
+      line-height: 1.1;
+    }
+    .cd-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 28px 20px;
+      box-shadow: 0 6px 18px rgba(74, 68, 65, 0.03);
+    }
+    .info-row { margin-bottom: 18px; text-align: center; }
+    .info-label {
+      font-size: 12px;
+      color: var(--accent-rose-dark);
+      letter-spacing: 0.15em;
+      margin-bottom: 4px;
+    }
+    .info-value { font-size: 15px; font-weight: 500; }
+    .info-note { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .timeline {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 8px;
+      padding: 12px 0;
+      border-top: 1px dashed var(--border-soft);
+      border-bottom: 1px dashed var(--border-soft);
+    }
+    .tl-time { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--accent-rose-dark); }
+    .tl-desc { font-size: 13px; color: var(--text-main); }
+
+    .btn-group { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent-rose); color: #fff; }
+    .btn-primary:hover { background: var(--accent-rose-dark); }
+    .btn-peach { background: var(--accent-peach); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--accent-rose); color: var(--text-main); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 0 20px;
+    }
+    .gallery-grid img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #EDE6DF;
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      padding: 10px 4px;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+    .tab-btn.active { color: var(--text-main); font-weight: 500; border-bottom-color: var(--accent-rose); }
+    .tab-content { display: none; font-size: 14px; color: var(--text-main); }
+    .tab-content.active { display: block; }
+    .tab-content ul { padding-left: 18px; margin-top: 8px; }
+    .tab-content li { margin-bottom: 8px; }
+
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+    .req { color: #D97E6A; margin-left: 2px; }
+    input[type="text"], input[type="tel"], select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      background: var(--bg-cream);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent-rose); background: #fff; }
+    
+    .radio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .radio-pill { position: relative; }
+    .radio-pill input { position: absolute; opacity: 0; }
+    .radio-pill label {
+      display: block;
+      text-align: center;
+      padding: 10px 8px;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+      background: var(--bg-cream);
+      transition: all 0.2s;
+    }
+    .radio-pill input:checked + label {
+      background: #FFF3EC;
+      border-color: var(--accent-peach);
+      color: #8C5642;
+      font-weight: 500;
+    }
+
+    .attend-options { display: flex; flex-direction: column; gap: 10px; }
+    .guest-row {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .guest-row-title { font-size: 12px; color: var(--accent-rose-dark); margin-bottom: 6px; font-weight: 500; }
+    .guest-fields { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; }
+
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .contact-call {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-rose);
+      color: var(--accent-rose-dark);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .hidden { display: none !important; }
+    .footer-note { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 24px; }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- 音樂播放器（直接讀取同資料夾的 bg.mp3） -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="./bg.mp3" type="audio/mpeg">
+  </audio>
+  <button id="musicToggle" class="music-btn" title="播放/暫停音樂">♫</button>
+
+  <!-- 頂部導覽列 -->
+  <nav>
+    <a href="#home">首頁</a>
+    <a href="#info">婚宴資訊</a>
+    <a href="#traffic">交通指引</a>
+    <a href="#rsvp">出席調查</a>
+  </nav>
+
+  <!-- 1. 首頁封面 -->
+  <section id="home" class="hero">
+    <div class="hero-photo-frame">
+      <img src="./hero.jpg" alt="吳俊宇 & 邱筱芸">
+    </div>
+    <div class="hero-en">We are getting married.</div>
+    <div class="hero-quote">
+      因為是彼此，所以想一起走得更遠。<br>
+      在這個值得紀念的日子，<br>
+      邀請您來分享我們的喜悅，一起吃頓飯。
+    </div>
+    <div class="couple-names">
+      <div>新郎 <strong>吳俊宇</strong> <span class="parents">❁ 男方主婚人：吳忠和、朱小屏</span></div>
+      <div style="margin-top: 10px;">新娘 <strong>邱筱芸</strong> <span class="parents">❁ 女方主婚人：邱國華</span></div>
+    </div>
+  </section>
+
+  <!-- 2. 倒數計時 & 婚宴資訊 -->
+  <section id="info">
+    <div class="en-subtitle">Save the Date</div>
+    <div class="section-title">距離我們的婚禮還有</div>
+
+    <div class="countdown-box" id="countdown">
+      <div class="cd-item"><div class="cd-num" id="cd-days">--</div><div class="cd-label">天</div></div>
+      <div class="cd-item"><div class="cd-num" id="cd-hours">--</div><div class="cd-label">時</div></div>
+      <div class="cd-item"><div class="cd-num" id="cd-mins">--</div><div class="cd-label">分</div></div>
+      <div class="cd-item"><div class="cd-num" id="cd-secs">--</div><div class="cd-label">秒</div></div>
+    </div>
+
+    <div class="card">
+      <div class="info-row">
+        <div class="info-label">日期 DATE</div>
+        <div class="info-value">2027 年 6 月 19 日（星期六）</div>
+        <div class="info-note">農曆五月十五｜如您有初一、十五茹素飲食習慣，還請留意</div>
+      </div>
+
+      <div class="timeline">
+        <div style="text-align:center;">
+          <div class="tl-time">11:00</div>
+          <div class="tl-desc">開放入席・迎賓雞尾酒</div>
+        </div>
+        <div style="border-left: 1px solid var(--border-soft);"></div>
+        <div style="text-align:center;">
+          <div class="tl-time">12:00</div>
+          <div class="tl-desc">正式開席</div>
+        </div>
+      </div>
+
+      <div class="info-row" style="margin-top: 18px; margin-bottom: 0;">
+        <div class="info-label">地點 VENUE</div>
+        <div class="info-value">芙莉嘉・新竹（1 樓 華爾廳）</div>
+        <div class="info-note">300 新竹市東區埔頂里公道五路二段 105 號</div>
+      </div>
+
+      <div class="btn-group">
+        <a href="https://maps.app.goo.gl/VRabVc1FffZS7Nkv5" target="_blank" class="btn btn-primary">開啟 Google Maps 導航</a>
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E5%90%B3%E4%BF%8A%E5%AE%87+%26+%E9%82%B1%E7%AD%B1%E8%8A%B8+%E5%A9%9A%E5%AE%B4&dates=20270619T030000Z/20270619T070000Z&location=%E8%8A%99%E8%8E%89%E5%98%89%E3%83%BB%E6%96%B0%E7%AB%B9+(1%E6%A8%93+%E8%8F%AF%E7%88%BE%E5%BB%B3)+300%E6%96%B0%E7%AB%B9%E5%B8%82%E6%9D%B1%E5%8D%80%E5%85%AC%E9%81%93%E4%BA%94%E8%B7%AF%E4%BA%8C%E6%AE%B5105%E8%99%9F&details=11:00+%E9%96%8B%E6%94%BE%E5%85%A5%E5%B8%AD%EF%BC%8F%E8%BF%8E%E8%B3%93%E9%9B%9E%E5%B0%BE%E9%85%92%EF%BD%9C12:00+%E6%AD%A3%E5%BC%8F%E9%96%8B%E5%B8%AD" target="_blank" class="btn btn-outline">加入 Google 行事曆</a>
+        <a href="https://lin.ee/tM0LNIn" target="_blank" class="btn btn-peach">加入官方 LINE 好友</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 婚紗照穿插區 -->
+  <div class="gallery-grid">
+    <img src="./mid_left.jpg" alt="婚紗照 mid_left">
+    <img src="./mid_right.jpg" alt="婚紗照 mid_right">
+  </div>
+
+  <!-- 4. 交通與停車指引 -->
+  <section id="traffic">
+    <div class="en-subtitle">Access & Parking</div>
+    <div class="section-title">交通與停車指引</div>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="openTab(event, 'car')">開車 / 停車</button>
+        <button class="tab-btn" onclick="openTab(event, 'train')">高鐵 / 台鐵</button>
+        <button class="tab-btn" onclick="openTab(event, 'bus')">市區公車</button>
+      </div>
+
+      <div id="car" class="tab-content active">
+        <ul>
+          <li>國道一號由<strong>新竹交流道</strong>下，往公道五路二段方向前往。</li>
+          <li>導航可設定「新竹芙莉嘉」或「新竹市東區公道五路二段105號」。</li>
+          <li><strong>汽車停車：</strong>設有地下停車場，當日可直接折抵。</li>
+          <li><strong>機車停車：</strong>需於周邊自行尋找停車格，建議開車、共乘或搭車前往。</li>
+        </ul>
+      </div>
+
+      <div id="train" class="tab-content">
+        <ul>
+          <li><strong>高鐵：</strong>高鐵新竹站下車後，轉乘計程車約 10 分鐘。</li>
+          <li><strong>台鐵：</strong>新竹站或北新竹站下車後，轉乘計程車前往。</li>
+          <li>若有同行長輩、攜帶行李或不熟新竹路線，直接叫車會是最輕鬆的方式。</li>
+        </ul>
+      </div>
+
+      <div id="bus" class="tab-content">
+        <ul>
+          <li>搭乘新竹市區公車至<strong>公道五路</strong>周邊站點，再步行或轉乘計程車前往。</li>
+        </ul>
+      </div>
+
+      <div class="info-note" style="margin-top: 14px; border-top: 1px solid var(--border-soft); padding-top: 10px;">
+        💡 週末或婚宴時段公道五路車流容易集中，建議提早約 20 分鐘出門。
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 出席意願調查 (RSVP) -->
+  <section id="rsvp">
+    <div class="en-subtitle">R.S.V.P.</div>
+    <div class="section-title">出席意願調查</div>
+    <p style="text-align:center; font-size:13px; color:var(--text-muted); margin-top:-14px; margin-bottom:20px;">
+      請於 <strong>2027 年 5 月 9 日（日）</strong>前完成填寫，方便為您安排座位與餐點。
+    </p>
+
+    <div class="card" id="rsvpFormCard">
+      <form id="rsvpForm">
+        <div class="form-group">
+          <label class="form-label">聯絡人姓名<span class="req">*</span></label>
+          <input type="text" id="contactName" placeholder="請輸入您的全名" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">與新人的關係<span class="req">*</span></label>
+          <div class="radio-grid">
+            <div class="radio-pill"><input type="radio" id="rel1" name="relationship" value="男方親戚" required><label for="rel1">男方親戚</label></div>
+            <div class="radio-pill"><input type="radio" id="rel2" name="relationship" value="男方朋友同事"><label for="rel2">男方朋友同事</label></div>
+            <div class="radio-pill"><input type="radio" id="rel3" name="relationship" value="女方親戚"><label for="rel3">女方親戚</label></div>
+            <div class="radio-pill"><input type="radio" id="rel4" name="relationship" value="女方朋友同事"><label for="rel4">女方朋友同事</label></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">是否出席婚宴？<span class="req">*</span></label>
+          <div class="attend-options">
+            <div class="radio-pill">
+              <input type="radio" id="attYes" name="attend" value="yes" onchange="toggleAttendFields()" required>
+              <label for="attYes">確定出席，期待相見！</label>
+            </div>
+            <div class="radio-pill">
+              <input type="radio" id="attNo" name="attend" value="no" onchange="toggleAttendFields()">
+              <label for="attNo">無法出席，祝你們幸福美滿♡</label>
+            </div>
+          </div>
+        </div>
+
+        <div id="attendDetails" class="hidden">
+          <div class="form-group">
+            <label class="form-label">聯絡電話<span class="req">*</span></label>
+            <input type="tel" id="phone" placeholder="例如：0912-345-678">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">出席大人人數<span class="req">*</span></label>
+            <select id="guestCount" onchange="renderGuestInputs()">
+              <option value="1">1 位</option>
+              <option value="2">2 位</option>
+              <option value="3">3 位</option>
+              <option value="4">4 位</option>
+              <option value="5">5 位</option>
+              <option value="6">6 位</option>
+            </select>
+          </div>
+
+          <div id="guestListContainer" class="form-group"></div>
+
+          <div class="form-group">
+            <label class="form-label">是否需要兒童座椅？</label>
+            <select id="childSeats">
+              <option value="0">不需要</option>
+              <option value="1">1 張</option>
+              <option value="2">2 張</option>
+              <option value="3">3 張</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">其他飲食禁忌 / 過敏原（選填）</label>
+            <input type="text" id="allergies" placeholder="例如：不吃牛、甲殼類過敏">
+          </div>
+        </div>
+
+        <div id="messageField" class="form-group hidden">
+          <label class="form-label">給新人的話╰(*´︶`*)╯♡（選填）</label>
+          <textarea id="message" rows="3" placeholder="想對俊宇和筱芸說的話..."></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn btn-primary hidden">送出回覆</button>
+      </form>
+    </div>
+
+    <div class="card hidden" id="thankYouCard" style="text-align:center;">
+      <div style="font-size:32px; margin-bottom:10px;">💌</div>
+      <div class="section-title" style="margin-bottom:10px;">收到您的回覆了！</div>
+      <p id="thankYouText" style="font-size:14px; color:var(--text-muted); margin-bottom:20px;"></p>
+      <div class="btn-group">
+        <a href="https://lin.ee/tM0LNIn" target="_blank" class="btn btn-peach">加入官方 LINE 好友</a>
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E5%90%B3%E4%BF%8A%E5%AE%87+%26+%E9%82%B1%E7%AD%B1%E8%8A%B8+%E5%A9%9A%E5%AE%B4&dates=20270619T030000Z/20270619T070000Z&location=%E8%8A%99%E8%8E%89%E5%98%89%E3%83%BB%E6%96%B0%E7%AB%B9+(1%E6%A8%93+%E8%8F%AF%E7%88%BE%E5%BB%B3)" target="_blank" class="btn btn-outline">加入 Google 行事曆</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 當日聯絡窗口 -->
+  <section id="contact" style="padding-top: 12px;">
+    <div class="en-subtitle">Contact</div>
+    <div class="section-title">當日聯絡窗口</div>
+    <p style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:-14px; margin-bottom:16px;">
+      婚宴當日新人忙碌中，若迷路或臨時有事請聯繫以下窗口
+    </p>
+
+    <div class="contact-card">
+      <div>
+        <div style="font-size:12px; color:var(--accent-rose-dark);">男方總招待｜新郎弟弟</div>
+        <div style="font-weight:500;">吳士弘 0963-514-205</div>
+      </div>
+      <a href="tel:0963514205" class="contact-call">撥打電話</a>
+    </div>
+
+    <div class="contact-card">
+      <div>
+        <div style="font-size:12px; color:var(--accent-rose-dark);">女方總招待｜新娘弟弟</div>
+        <div style="font-weight:500;">邱紹鈞 0903-633-512</div>
+      </div>
+      <a href="tel:0903633512" class="contact-call">撥打電話</a>
+    </div>
+
+    <div class="footer-note">吳俊宇 & 邱筱芸｜2027.06.19</div>
+  </section>
+</div>
+
+<script>
+  // 已填入你的 Google Apps Script API 網址
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxB7BtzZLrbugb6XM4FvIUE6_r_zgneAWf59KdtD1I4Sf0JlbVFIYcvOMdi-aomCxkt/exec';
+
+  // 1. 背景音樂開關與第一次點擊自動播放
+  const music = document.getElementById('bgMusic');
+  const musicBtn = document.getElementById('musicToggle');
+  musicBtn.addEventListener('click', () => {
+    if (music.paused) {
+      music.play();
+      musicBtn.classList.add('playing');
+    } else {
+      music.pause();
+      musicBtn.classList.remove('playing');
+    }
+  });
+
+  let musicAutoStarted = false;
+  function tryAutoPlayMusic() {
+    if (!musicAutoStarted && music.paused) {
+      music.play().then(() => {
+        musicBtn.classList.add('playing');
+        musicAutoStarted = true;
+      }).catch(() => {
+        // 若瀏覽器仍擋下，就維持等待下次點擊
+      });
+    }
+  }
+  document.addEventListener('click', tryAutoPlayMusic, { once: true });
+  document.addEventListener('touchstart', tryAutoPlayMusic, { once: true });
+
+// 0. 出席調查截止時間自動關閉表單（2027/05/09 23:59:59 台灣時間）
+  const rsvpDeadline = new Date('2027-05-09T23:59:59+08:00').getTime();
+  if (new Date().getTime() > rsvpDeadline) {
+    document.getElementById('rsvpFormCard').innerHTML = `
+      <div style="text-align:center; padding: 12px 0;">
+        <div style="font-size:28px; margin-bottom:10px;">💌</div>
+        <div class="section-title" style="margin-bottom:12px;">出席調查已截止</div>
+        <p style="font-size:14px; color:var(--text-muted); margin-bottom:20px;">
+          本次婚宴統計已於 2027 年 5 月 9 日截止。<br>
+          若需臨時調整出席資訊，請直接聯繫我們或透過官方 LINE 告知喔！
+        </p>
+        <div class="btn-group">
+          <a href="https://lin.ee/tM0LNIn" target="_blank" class="btn btn-peach">前往官方 LINE 聯繫我們</a>
+        </div>
+      </div>
+    `;
+  }
+
+  // 2. 倒數計時 (2027/06/19 12:00)
+  const targetDate = new Date('2027-06-19T12:00:00+08:00').getTime();
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+    if (diff <= 0) {
+      document.getElementById('countdown').innerHTML = '<div style="font-size:16px; color:var(--accent-rose-dark);">就在今天，歡迎光臨！</div>';
+      return;
+    }
+    document.getElementById('cd-days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+    document.getElementById('cd-hours').innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    document.getElementById('cd-mins').innerText = Math.floor((diff / (1000 * 60)) % 60);
+    document.getElementById('cd-secs').innerText = Math.floor((diff / 1000) % 60);
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // 3. 交通頁籤切換
+  function openTab(evt, tabName) {
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabName).classList.add('active');
+    evt.currentTarget.classList.add('active');
+  }
+
+  // 4. 動態表單顯示控制
+  function toggleAttendFields() {
+    const attend = document.querySelector('input[name="attend"]:checked').value;
+    const details = document.getElementById('attendDetails');
+    const msgField = document.getElementById('messageField');
+    const submitBtn = document.getElementById('submitBtn');
+    const phoneInput = document.getElementById('phone');
+
+    msgField.classList.remove('hidden');
+    submitBtn.classList.remove('hidden');
+
+    if (attend === 'yes') {
+      details.classList.remove('hidden');
+      phoneInput.required = true;
+      renderGuestInputs();
+    } else {
+      details.classList.add('hidden');
+      phoneInput.required = false;
+    }
+  }
+
+  function renderGuestInputs() {
+    const count = parseInt(document.getElementById('guestCount').value, 10);
+    const container = document.getElementById('guestListContainer');
+    const contactName = document.getElementById('contactName').value;
+    container.innerHTML = '';
+    for (let i = 1; i <= count; i++) {
+      const defaultName = (i === 1 && contactName) ? contactName : '';
+      container.innerHTML += `
+        <div class="guest-row">
+          <div class="guest-row-title">出席者 ${i}</div>
+          <div class="guest-fields">
+            <input type="text" class="guest-name" value="${defaultName}" placeholder="全名" required>
+            <select class="guest-diet" required>
+              <option value="葷食">葷食</option>
+              <option value="蛋奶素">蛋奶素</option>
+              <option value="全素">全素</option>
+            </select>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  // 5. 送出表單（改用 fetch 呼叫 Apps Script API）
+  document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.innerText = '傳送中...';
+
+    const attend = document.querySelector('input[name="attend"]:checked').value;
+    const guests = [];
+    if (attend === 'yes') {
+      document.querySelectorAll('.guest-row').forEach(row => {
+        guests.push({
+          name: row.querySelector('.guest-name').value.trim(),
+          diet: row.querySelector('.guest-diet').value
+        });
+      });
+    }
+
+    const payload = {
+      contactName: document.getElementById('contactName').value.trim(),
+      relationship: document.querySelector('input[name="relationship"]:checked').value,
+      attend: attend,
+      phone: document.getElementById('phone').value.trim(),
+      childSeats: document.getElementById('childSeats').value,
+      allergies: document.getElementById('allergies').value.trim(),
+      message: document.getElementById('message').value.trim(),
+      guests: guests
+    };
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    })
+    .then(() => {
+      document.getElementById('rsvpFormCard').classList.add('hidden');
+      document.getElementById('thankYouCard').classList.remove('hidden');
+      document.getElementById('thankYouText').innerText = attend === 'yes'
+        ? '謝謝您的回覆，期待 2027 年 6 月 19 日在芙莉嘉・新竹與您相見！'
+        : '謝謝您的祝福與回覆，我們收到滿滿的心意了♡';
+    })
+    .catch((err) => {
+      alert('傳送發生問題，請稍後再試：' + err.message);
+      btn.disabled = false;
+      btn.innerText = '送出回覆';
+    });
+  });
+</script>
+</body>
+</html>
